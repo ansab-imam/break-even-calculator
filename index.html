@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break-Even Calculator</title>
+  <meta name="description" content="Work out how many units you need to sell each month to cover your costs, with a revenue vs cost chart and price what-ifs.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Break-Even Calculator</h1>
+    <p>See how many units you need to sell each month to cover your costs, and what a price change would do. Everything runs in your browser.</p>
+  </header>
+
+  <main class="layout">
+    <form id="calc-form" class="panel" novalidate>
+      <section aria-labelledby="costs-heading">
+        <div class="section-head">
+          <h2 id="costs-heading">Costs and price</h2>
+          <label class="inline-field">
+            <span>Currency</span>
+            <select id="currency">
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="EUR">EUR</option>
+              <option value="PKR">PKR</option>
+              <option value="INR">INR</option>
+              <option value="AUD">AUD</option>
+              <option value="CAD">CAD</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid">
+          <label class="field field-wide"><span>Monthly fixed costs</span><input id="fixedCosts" type="number" min="0" step="any" inputmode="decimal"><small>Rent, salaries, software, insurance: costs that don't change with sales</small></label>
+          <label class="field"><span>Selling price per unit</span><input id="price" type="number" min="0" step="any" inputmode="decimal"><small>What the customer pays, before sales tax</small></label>
+          <label class="field"><span>Variable cost per unit</span><input id="variableCost" type="number" min="0" step="any" inputmode="decimal"><small>Materials, packaging, shipping, payment fees</small></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="goals-heading">
+        <h2 id="goals-heading">Goals and current sales <span class="optional">optional</span></h2>
+        <div class="grid">
+          <label class="field"><span>Target monthly profit</span><input id="targetProfit" type="number" min="0" step="any" inputmode="decimal"><small>Shows the units you need to hit it</small></label>
+          <label class="field"><span>Current monthly sales (units)</span><input id="currentSales" type="number" min="0" step="1" inputmode="numeric"><small>Shows your margin of safety</small></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel results" aria-live="polite">
+      <p id="error" class="error" hidden></p>
+      <div id="output">
+        <section>
+          <h2>You break even at</h2>
+          <p class="big"><span id="be-units">–</span><span class="unit"> units / month</span></p>
+          <p id="never" class="warning" hidden></p>
+          <dl class="stats">
+            <div><dt>Break-even revenue</dt><dd id="be-revenue">–</dd></div>
+            <div><dt>Contribution margin / unit</dt><dd id="cm">–</dd></div>
+            <div><dt>Contribution margin %</dt><dd id="cm-percent">–</dd></div>
+            <div><dt>Units for target profit</dt><dd id="target-units">–</dd></div>
+          </dl>
+        </section>
+        <section id="target-result" hidden>
+          <h3>To make <span id="target-profit">–</span> profit a month</h3>
+          <table class="breakdown">
+            <tbody>
+              <tr><th scope="row">Units to sell</th><td id="t-units">–</td></tr>
+              <tr class="total"><th scope="row">Revenue needed</th><td id="t-revenue">–</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="current-result" hidden>
+          <h3>At your current sales</h3>
+          <table class="breakdown">
+            <tbody>
+              <tr><th scope="row">Units sold</th><td id="c-units">–</td></tr>
+              <tr><th scope="row">Revenue</th><td id="c-revenue">–</td></tr>
+              <tr><th scope="row" id="c-profit-label">Profit</th><td id="c-profit">–</td></tr>
+              <tr class="total"><th scope="row">Margin of safety</th><td id="c-safety">–</td></tr>
+            </tbody>
+          </table>
+          <p id="c-note" class="muted"></p>
+        </section>
+        <button type="button" class="btn" id="copy">Copy summary</button>
+        <p id="copy-status" class="muted" role="status"></p>
+      </div>
+    </aside>
+
+    <section id="chart-panel" class="panel chart-panel" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Revenue vs total cost</h2>
+      <p class="muted">Below the break-even point costs are higher than revenue; above it every extra unit adds its contribution margin to profit.</p>
+      <div id="chart" class="chart"></div>
+      <p class="legend">
+        <span><i class="key revenue"></i> Revenue</span>
+        <span><i class="key cost"></i> Total cost</span>
+        <span><i class="key fixed"></i> Fixed costs</span>
+        <span><i class="key point"></i> Break-even</span>
+      </p>
+
+      <h3 id="whatif-heading">What if you change the price?</h3>
+      <table class="whatif" aria-labelledby="whatif-heading">
+        <thead>
+          <tr><th scope="col">Price</th><th scope="col" class="col-cm">Margin / unit</th><th scope="col">Break-even units</th><th scope="col">Break-even revenue</th></tr>
+        </thead>
+        <tbody id="whatif-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="breakeven.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

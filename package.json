@@ -1,0 +1,15 @@
+{
+  "name": "break-even-calculator",
+  "version": "1.0.0",
+  "description": "Work out how many units you need to sell each month to cover your costs, with a revenue vs cost chart and price what-ifs.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansab-imam/break-even-calculator.git"
+  },
+  "author": "ansab-imam",
+  "license": "MIT"
+}
