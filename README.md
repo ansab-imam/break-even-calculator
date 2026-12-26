@@ -15,7 +15,7 @@ A small, dependency-free web app that works out how many units you need to sell 
 - Inline SVG chart of revenue vs total cost, with fixed costs, the loss and profit zones, the break-even point and your current sales marked (no chart library)
 - What-if table showing break-even at the price −10%, −5%, current, +5% and +10%
 - Clear message when the price is at or below the variable cost, because then you can never break even
-- Currency selector (USD, GBP, EUR, PKR, INR, AUD, CAD)
+- Currency selector (USD, GBP, EUR, PKR, INR, AUD, CAD, AED)
 - Copy summary to clipboard, ready to paste into an email or a plan
 - Settings saved in your browser (localStorage) and a Reset button
 - Responsive down to 375px, keyboard accessible, no frameworks, no build step
